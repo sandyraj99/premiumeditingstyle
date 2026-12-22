@@ -1,6 +1,6 @@
 import json
 sc={l["id"]:l for l in json.load(open("script.json"))}
-W=json.load(open("audio/words.json")); old=json.load(open("timeline.json"))
+W=json.load(open("audio/words.json"))
 lines=[]
 for ch in W:
     ws=[w for w in ch["words"] if w["text"].strip()]

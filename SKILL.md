@@ -652,3 +652,19 @@ Characters and their village are examples. Open with "<పంట> పండే �
 9. Script IDs must be unique per section (intro/invest both became `inXX` and broke chunking).
 10. Chapter cards must hold ≥2.5 s. The first footage starts later if the narration begins immediately.
 11. Check full-res stills mid-animation (not only settled frames) before rendering; keep the final file under 500 MB for upload (crf 21).
+
+### EP14 (drone spraying, Dec 2026) — reusable how-to and lessons
+- **Gemini clips now come at 1280×720.** The sparkle sits near x≈1150, y≈600, so the old `crop=1120:630:8:0` leaves it visible. Use `CROP=1024:576:100:20 bash gemini_cut.sh …` (`gemini_cut.sh` reads `$CROP`). Always check the bottom-right of a cut frame before editing. Gemini stills (2688×1512): `crop=iw*0.9:ih*0.9:0:0`.
+- **Clips with visible AI faces** (the user flags them): use them only as blurred `glass` backgrounds (e.g. an SHG meeting behind the subsidy numbers), or use the back-view part with `rate` < 1.
+- **One main character works better than two** (user feedback on EP13). Make the portrait match the clip's wardrobe (Saroja: green saree with gold border, jasmine in the bun) with `scripts/char_saroja.ts` / `char_portraits.ts`. Use `background-position:50% 18%` so the face stays in the card.
+- **New plan helpers** (`templates/plan_ep14_drone_example.py`):
+  - `HOLD`: scenes can't start until 2.6 s after a chapter card, so cards never flash.
+  - `NCH`: the chapter total shown on cards.
+  - `wn(id, key, nth)`: the nth occurrence of a word (e.g. "నాలుగు వందలు" vs "నాలుగు లక్షలు" in one line).
+  - `calcbox`/`calcfoot`: generic top-right lists, for package contents and the yearly ledger.
+  - `duo(...)`: two comparison cards.
+  - `big()`: a hero number that rolls in.
+- **A chapter's first short line** (e.g. "కానీ ప్రతి రోజు సీజన్ కాదు") is covered by the chapter card. Don't give it its own scene.
+- `timeline_from_words.py` no longer needs an old timeline.json; it works on a brand-new episode.
+- Music can be reused across episodes: bedA (curious) → bedB2 (calm, money chapters) → bedC (tension, risks) → bedD (hopeful, setup/verdict); `BEDS_AT` = chapter numbers where each bed starts.
+- Honest-twist research pays off: check WHO a subsidy is for and whether the scheme period is still open. Say both on screen and in the description.
