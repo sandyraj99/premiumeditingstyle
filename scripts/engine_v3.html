@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<!-- Engine v3 "Premium Paper" (EP13, Dec 2026): clean light graphics, black ink, one warm accent, masked reveals, no stamps/pops. -->
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&display=block" rel="stylesheet" />
+<style>
+:root{--paper:#f4f1ea;--paper2:#ebe6db;--ink:#141312;--ink2:#6b665d;--ink3:#a39d92;--acc:#d9480f;--green:#2f6b3f;--red:#b42318;--line:rgba(20,19,18,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.scene{position:absolute;inset:0;overflow:hidden}
+/* ---------- footage ---------- */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;filter:contrast(1.05) saturate(1.02) brightness(.97);will-change:transform}
+.grade{position:absolute;inset:0;background:radial-gradient(ellipse 120% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.38));pointer-events:none}
+.low{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.34) 32%,transparent 58%);pointer-events:none}
+.dim{position:absolute;inset:0;background:rgba(10,10,10,.45)}
+.lt{position:absolute;left:128px;bottom:118px;max-width:1300px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.kick{font-size:38px;font-weight:500;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:18px}
+.kick .bar{width:44px;height:3px;background:var(--acc);border-radius:2px;transform-origin:left}
+.ttl{font-size:78px;font-weight:700;line-height:1.18;margin-top:10px;letter-spacing:-.005em}
+.num{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1}
+.te,.num .te,.hero .te,.mid .te,.val .te,.mid.te,.num.te,.hero.te{font-family:"Anek Telugu"!important;letter-spacing:0!important}
+.tag{position:absolute;left:128px;top:84px;font-size:32px;font-weight:600;color:rgba(255,255,255,.86);display:flex;gap:14px;align-items:center;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.tag b{font-family:"Inter Tight","Anek Telugu";font-weight:600;font-size:27px;letter-spacing:.08em;color:rgba(255,255,255,.62)}
+/* ---------- paper canvas ---------- */
+.paper{background:var(--paper);color:var(--ink)}
+.paper::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 35%,#faf8f3 0%,var(--paper) 55%,var(--paper2) 100%)}
+:is(.paper,.glass) .c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 170px}
+:is(.paper,.glass) .cc{align-items:center;text-align:center}
+:is(.paper,.glass) .k2{font-size:38px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:16px}
+:is(.paper,.glass) .k2 .bar{width:40px;height:3px;background:var(--acc);border-radius:2px;transform-origin:left}
+:is(.paper,.glass) .h{font-size:92px;font-weight:700;line-height:1.14;letter-spacing:-.01em}
+:is(.paper,.glass) .h2{font-size:64px;font-weight:600;line-height:1.2}
+:is(.paper,.glass) .sm{font-size:36px;font-weight:500;color:var(--ink2);line-height:1.4}
+:is(.paper,.glass) .hero{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:210px;letter-spacing:-.045em;line-height:1.06;padding-bottom:.06em;font-variant-numeric:tabular-nums}
+:is(.paper,.glass) .mid{font-family:"Inter Tight","Anek Telugu";font-weight:600;font-size:120px;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.acc{color:var(--acc)}.grn{color:var(--green)}.red{color:var(--red)}.mute{color:var(--ink3)}
+.mw{display:block}
+.mw>*{display:inline-block}
+.src{position:absolute;left:170px;bottom:56px;font-family:"Inter Tight","Anek Telugu";font-size:22px;font-weight:500;letter-spacing:.06em;color:var(--ink3)}
+.scene:not(.paper) .src{left:128px;bottom:52px;color:rgba(255,255,255,.6)}
+.est{display:inline-block;font-size:26px;font-weight:600;color:var(--ink2);border:1.5px solid var(--line);border-radius:999px;padding:6px 18px 2px;margin-left:18px;vertical-align:middle}
+.rule{height:2px;background:var(--ink);transform-origin:left;opacity:.9}
+.line{height:1.5px;background:var(--line);transform-origin:left}
+/* equation rows */
+.eq{display:flex;align-items:baseline;gap:30px;font-family:"Inter Tight","Anek Telugu";font-variant-numeric:tabular-nums}
+.eq .op{color:var(--ink3);font-weight:400}
+/* compare cards */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:90px;width:100%}
+.card{border-top:2px solid var(--ink);padding-top:34px}
+.card .who{font-size:44px;font-weight:700}
+.card .what{font-size:30px;color:var(--ink2);font-weight:500;margin-top:4px}
+.card .val{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:128px;letter-spacing:-.04em;margin-top:28px;font-variant-numeric:tabular-nums}
+.card .note{font-size:32px;color:var(--ink2);margin-top:12px}
+/* list */
+.li{display:flex;align-items:baseline;gap:34px;padding:22px 0;border-bottom:1.5px solid var(--line);font-size:56px;font-weight:600}
+.li .n{font-family:"Inter Tight","Anek Telugu";font-weight:600;font-size:34px;color:var(--ink3);width:60px}
+.li.act .n{color:var(--acc)}
+/* chart */
+svg text{font-family:"Inter Tight","Anek Telugu"}
+/* chapter card */
+.chap .idx{font-family:"Anek Telugu";font-weight:500;font-size:34px;letter-spacing:0;color:var(--ink3)}
+.chap .t{font-size:136px;font-weight:700;letter-spacing:-.01em;margin-top:18px}
+.dots{display:flex;gap:16px;margin-top:56px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}.dots i.cur{background:var(--acc);transform:scale(1.25)}
+/* hud (running cash, footage) */
+.hud{position:absolute;right:96px;top:84px;padding:26px 34px 22px;min-width:420px;background:rgba(250,248,243,.94);color:var(--ink);border-radius:22px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.hud .k{font-size:26px;font-weight:600;color:var(--ink2)}
+.hud .v{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:62px;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+/* subscribe (template: no subscriber count) */
+.dock{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;z-index:99}
+.yt{position:relative;display:flex;align-items:center;gap:26px;padding:20px 22px 20px 20px;background:rgba(18,18,18,.92);border-radius:999px;box-shadow:0 24px 70px rgba(0,0,0,.45);z-index:99;color:#fff}
+.yt .av{width:104px;height:104px;border-radius:50%;background:#1e2226 url('LOGO') center/cover}
+.yt .nm{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:46px;letter-spacing:-.01em;padding-right:10px}
+.yt .bt{position:relative;font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:38px;padding:24px 46px;border-radius:999px;background:#fff;color:#0f0f0f;min-width:250px;text-align:center}
+.yt .bt.on{background:#3a3a3a;color:#f1f1f1}
+.yt .s2{display:none}.yt .bt.on .s1{display:none}.yt .bt.on .s2{display:inline}
+.split .photo,.split .low,.split .grade{right:auto;width:1040px}
+.yt .bell{width:76px;height:76px;border-radius:50%;background:#3a3a3a;display:flex;align-items:center;justify-content:center}
+.cur{position:absolute;width:54px;height:54px;z-index:100}
+.like{position:relative;display:flex;align-items:center;gap:0;background:rgba(18,18,18,.92);border-radius:999px;box-shadow:0 24px 70px rgba(0,0,0,.45);z-index:99;color:#fff;font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:40px;overflow:hidden}
+.like>div{display:flex;align-items:center;gap:18px;padding:28px 46px}
+.like .sep{width:2px;height:48px;background:#555;padding:0}
+
+/* ---------- glass: calculations over softly blurred, dimmed footage (white ink) ---------- */
+.glass,.gv{--ink:#fbf8f2;--ink2:rgba(251,248,242,.78);--ink3:rgba(251,248,242,.52);--line:rgba(251,248,242,.2);--acc:#ff8a4c;--green:#86d79c;--red:#ff8f85;color:var(--ink)}
+.glass .photo{inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);filter:blur(12px) brightness(.84) saturate(1)}
+.glass .dim{background:linear-gradient(100deg,rgba(10,9,8,.5),rgba(10,9,8,.26))}
+.glass .c{text-shadow:0 2px 28px rgba(0,0,0,.45)}
+.glass .est{color:var(--ink2);border-color:var(--line)}
+.glass .src{color:rgba(255,255,255,.55)}
+.panel{background:rgba(16,15,13,.5);backdrop-filter:blur(26px) saturate(1.1);-webkit-backdrop-filter:blur(26px);text-shadow:0 2px 18px rgba(0,0,0,.3)}
+.lt:has(.whoc){max-width:1650px}
+/* character portraits */
+.pf{display:inline-block;border-radius:26px;background:#efe9dd center/cover no-repeat;box-shadow:0 14px 44px rgba(0,0,0,.35);flex:none}
+.pf.r{border-radius:50%}
+.whoc{display:flex;align-items:center;gap:30px}
+.whoc .nm2{font-size:84px;font-weight:700;line-height:1.15}
+/* top-right calculation box (v5): small frosted card over full footage */
+.calc{position:absolute;right:72px;top:72px;width:620px;padding:30px 36px 18px;border-radius:26px;background:rgba(16,15,13,.42);backdrop-filter:blur(22px) saturate(1.1);-webkit-backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.25);text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.calc .hd{font-size:28px;font-weight:600;color:rgba(255,255,255,.75)}
+.calc .rw{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1.5px solid rgba(255,255,255,.16)}
+.calc .rw:last-child{border-bottom:0}
+.calc .lb{font-size:36px;font-weight:600}
+.calc .vl{font-family:"Inter Tight","Anek Telugu";font-weight:700;font-size:40px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* grain */
+#grain{position:absolute;inset:-50px;z-index:9999;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="grain"></div>
+<script>
+// Deterministic renderer: window.setup(scenes) once, window.at(t) per frame.
+// data-in="t"      fade + rise 24px + blur 10px -> 0 (.7s, expo out)        data-out="t"  fade + blur out (.4s)
+// data-mask="t"    child of .mw slides up from a mask (.8s)                  data-count="from,to,t,dur[,dec]" + data-pre/data-suf
+// data-draw="t,dur" scaleX 0->1                                             data-path="t,dur" SVG stroke draws on
+// data-on="t0,t1"  list focus                                                data-cls="t:cls" add class from t (e.g. subscribed state)
+// data-move="t0,t1,x0,y0,x1,y1" translate between two points (cursor)       data-press="t" quick press scale .94
+// data-sx="t,dur" soft scale-in 1.04 -> 1 with fade (cards)                 data-dot="t" fill-in dot
+let S=[];
+const cl=x=>Math.min(1,Math.max(0,x));
+const expo=x=>{x=cl(x);return x===1?1:1-Math.pow(2,-10*x)};
+const quart=x=>1-Math.pow(1-cl(x),4);
+const sine=x=>-(Math.cos(Math.PI*cl(x))-1)/2;
+const fmt=(v,d)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+window.setup=function(scenes,logo){
+  S=scenes;const root=document.getElementById('root');
+  for(const s of S){
+    const d=document.createElement('div');d.className='scene '+(s.cls||'');d.style.display='none';
+    let inner='';
+    const ov=(s.full?'<div class="dim"></div>':'')+(s.low===false?'':'<div class="low"></div>')+'<div class="grade"></div>';
+    if(s.video)inner+=`<img class="photo" src="${s.video.dir}/f_00001.jpg">`+ov;
+    else if(s.photo)inner+=`<div class="photo" style="background-image:url('${s.photo}')"></div>`+ov;
+    d.innerHTML=inner+(s.html||'').replaceAll('LOGO',logo||'');root.appendChild(d);s.el=d;s.ph=d.querySelector('.photo');
+    s.anims=[...d.querySelectorAll('[data-in],[data-out],[data-count],[data-draw],[data-on],[data-mask],[data-path],[data-cls],[data-move],[data-press],[data-sx],[data-dot],[data-grow]')];
+    d.querySelectorAll('[data-path]').forEach(p=>{const L=p.getTotalLength();p.dataset.len=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  }
+};
+window.at=function(t){
+  const pend=[];
+  const g=document.getElementById('grain');const fr=Math.round(t*30);g.style.transform=`translate(${(fr*37)%50-25}px,${(fr*53)%50-25}px)`;
+  for(const s of S){
+    const xf=s.xf||0;const vis=t>=s.start-0.001&&t<s.end+xf;
+    s.el.style.display=vis?'block':'none';if(!vis)continue;
+    let o=1;if(xf>0&&t<s.start+xf)o=sine((t-s.start)/xf);
+    s.el.style.opacity=o;s.el.style.zIndex=Math.round(s.start*10);
+    if(s.ph){const p=sine((t-s.start)/Math.max(1,s.end+xf-s.start)),m=s.move||'in';let sc=1,x=0,y=0;
+      if(m=='in')sc=1.0+.06*p;else if(m=='out')sc=1.06-.06*p;else if(m=='l'){sc=1.06;x=40-80*p}else if(m=='r'){sc=1.06;x=-40+80*p}else if(m=='up'){sc=1.06;y=30-60*p}else if(m=='none')sc=1;
+      s.ph.style.transform=`translate(${x}px,${y}px) scale(${sc})`;
+      if(s.video){const v=s.video;const rate=v.rate||1;let k=Math.floor((t-s.start)*rate*v.fps+(v.off||0)*v.fps)+1;k=Math.max(1,Math.min(v.n,k));
+        const src=`${v.dir}/f_${String(k).padStart(5,'0')}.jpg`;if(s.ph.dataset.cur!==src){s.ph.dataset.cur=src;s.ph.src=src;pend.push(s.ph.decode().catch(()=>0))}}}
+    for(const e of s.anims){
+      const D=e.dataset;let op=1,ty=0,tx=0,sc=1,bl=0;
+      if(D.in!==undefined){const k=expo((t-+D.in)/.75);op*=k;ty+=24*(1-k);bl=10*(1-k)}
+      if(D.sx!==undefined){const [a,du]=(D.sx+',.9').split(',').map(Number);const k=expo((t-a)/(du||.9));op*=k;sc*=1.04-.04*k;bl=Math.max(bl,8*(1-k))}
+      if(D.out!==undefined){const k=cl((t-+D.out)/.4);op*=1-k;bl=Math.max(bl,8*k)}
+      if(D.mask!==undefined){const k=expo((t-+D.mask)/.8);e.style.transform=`translateY(${(1-k)*26}px)`;e.style.opacity=k;e.style.filter=k<.98?`blur(${(8*(1-k)).toFixed(2)}px)`:'none';}
+      if(D.on!==undefined){const [a,b]=D.on.split(',').map(Number);const act=t>=a&&t<b;const k=act?quart((t-a)/.35):0;op*=.3+.7*k;e.classList.toggle('act',act)}
+      if(D.draw!==undefined){const [a,du]=(D.draw+',.8').split(',').map(Number);e.style.transform=`scaleX(${quart((t-a)/(du||.8))})`}
+      if(D.grow!==undefined){const [a,du]=(D.grow+',.9').split(',').map(Number);e.style.transform=`scaleY(${quart((t-a)/(du||.9))})`;continue}
+      if(D.path!==undefined){const [a,du]=(D.path+',1.6').split(',').map(Number);const L=+D.len;e.style.strokeDashoffset=L*(1-sine((t-a)/(du||1.6)))}
+      if(D.count!==undefined){const [f,to,a,du,dd]=D.count.split(',').map(Number);const k=quart((t-a)/(du||1.4));e.textContent=(D.pre||'')+fmt(f+(to-f)*k,dd||0)+(D.suf||'')}
+      if(D.cls!==undefined){for(const part of D.cls.split(';')){const [a,c]=part.split(':');e.classList.toggle(c,t>=+a)}}
+      if(D.dot!==undefined){e.classList.toggle('on',t>=+D.dot)}
+      if(D.move!==undefined){const [a,b,x0,y0,x1,y1]=D.move.split(',').map(Number);const k=sine((t-a)/(b-a));tx=x0+(x1-x0)*k;ty+=y0+(y1-y0)*k}
+      if(D.press!==undefined){const d=t-+D.press;if(d>0&&d<.3)sc*=1-.07*Math.sin(Math.PI*d/.3)}
+      if(D.mask!==undefined||D.draw!==undefined||D.path!==undefined)continue;
+      if(D.in!==undefined||D.out!==undefined||D.sx!==undefined||D.on!==undefined||D.move!==undefined||D.press!==undefined){
+        e.style.opacity=op;e.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;e.style.filter=bl>.05?`blur(${bl.toFixed(2)}px)`:'none'}
+    }
+  }
+  return Promise.all(pend);
+};
+</script>
+</body>
+</html>
